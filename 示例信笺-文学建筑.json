@@ -1,0 +1,172 @@
+[
+  {
+    "id": "seed-arch-1",
+    "title": "光应该先于墙存在",
+    "content": "安藤说，建筑的一半靠光。想做一个清水混凝土的小礼拜堂，唯一的\"窗\"是屋顶那条十字细缝，让光自己来雕刻空间。弥撒时，落下的光柱就是布道者。",
+    "tags": [
+      "建筑",
+      "光影",
+      "清水混凝土"
+    ],
+    "color": "ink",
+    "category": "design",
+    "pinned": true,
+    "starred": false,
+    "deleted": false,
+    "createdAt": 1786792001903,
+    "updatedAt": 1786871201903
+  },
+  {
+    "id": "seed-lit-1",
+    "title": "读完《百年孤独》的那个雨夜",
+    "content": "马尔克斯开头那句\"多年以后，面对行刑队\"像一道咒语。想写一个家族三代人的故事——时间在这里不是直线，而是回环。魔幻不在天上，在祖母熬粥的厨房里。",
+    "tags": [
+      "文学",
+      "小说",
+      "魔幻现实"
+    ],
+    "color": "rose",
+    "category": "literature",
+    "pinned": false,
+    "starred": true,
+    "deleted": false,
+    "createdAt": 1786705601903,
+    "updatedAt": 1786705601903
+  },
+  {
+    "id": "seed-arch-2",
+    "title": "把庭院\"借\"进客厅",
+    "content": "枯山水的留白，是给风留的路。想设计一间会呼吸的茶室：推拉门全开时，内外边界消失，只剩榻榻米上一道光。借景，借的其实是时间。",
+    "tags": [
+      "庭院",
+      "茶室",
+      "借景"
+    ],
+    "color": "teal",
+    "category": "design",
+    "pinned": false,
+    "starred": false,
+    "deleted": false,
+    "createdAt": 1786532801903,
+    "updatedAt": 1786532801903
+  },
+  {
+    "id": "seed-lit-2",
+    "title": "一首关于候鸟的诗",
+    "content": "候鸟在黄昏越过电线，像五线谱上被风吹散的音符。想用\"迁徙\"写乡愁——不是离开一个地方，而是永远在离开的路上。结尾落在\"北方的雪，是南方的信\"。",
+    "tags": [
+      "诗歌",
+      "意象",
+      "乡愁"
+    ],
+    "color": "violet",
+    "category": "literature",
+    "pinned": false,
+    "starred": false,
+    "deleted": false,
+    "createdAt": 1786446401903,
+    "updatedAt": 1786446401903
+  },
+  {
+    "id": "seed-arch-3",
+    "title": "材质的声音",
+    "content": "木头会呼吸，钢会冷，混凝土会沉默。想做一个只用三种材质的小屋：杉木墙、清水混凝土地面、一面耐候钢，让它们在雨天各自发出不同的声音。",
+    "tags": [
+      "材质",
+      "住宅",
+      "极简"
+    ],
+    "color": "clay",
+    "category": "art",
+    "pinned": false,
+    "starred": false,
+    "deleted": false,
+    "createdAt": 1786273601903,
+    "updatedAt": 1786273601903
+  },
+  {
+    "id": "seed-lit-3",
+    "title": "地铁里的陌生人速写",
+    "content": "第七次遇见那个总在末班车读《庄子》的老人。想写一组\"地铁人物志\"——每个人都是没被翻开的书。第一个速写：用粉笔在裤缝写诗的售票员。",
+    "tags": [
+      "散文",
+      "写作",
+      "人物"
+    ],
+    "color": "ink",
+    "category": "literature",
+    "pinned": false,
+    "starred": false,
+    "deleted": false,
+    "createdAt": 1786100801903,
+    "updatedAt": 1786100801903
+  },
+  {
+    "id": "seed-arch-4",
+    "title": "为流浪者设计的城市家具",
+    "content": "一张长椅：扶手是书架，靠背是充电口，脚边藏着雨棚。公共空间不该只是好看，要能\"收留\"一些人。草图已画三版，还差\"尊严\"这一版。",
+    "tags": [
+      "公共空间",
+      "城市",
+      "人文"
+    ],
+    "color": "blue",
+    "category": "design",
+    "pinned": false,
+    "starred": true,
+    "deleted": false,
+    "createdAt": 1785755201903,
+    "updatedAt": 1785755201903
+  },
+  {
+    "id": "seed-lit-4",
+    "title": "给祖母的一封信（未寄出）",
+    "content": "她总说\"日子是熬出来的\"。想写她年轻时的缝纫机、阁楼上的旧樟木箱，和那件补了又补的蓝布衫。写亲情最难，怕写薄了，又怕写重了。",
+    "tags": [
+      "亲情",
+      "书信",
+      "散文"
+    ],
+    "color": "clay",
+    "category": "life",
+    "pinned": false,
+    "starred": false,
+    "deleted": false,
+    "createdAt": 1785496001903,
+    "updatedAt": 1785496001903
+  },
+  {
+    "id": "seed-lit-5",
+    "title": "一本还没动笔的悬疑小说",
+    "content": "暴雨封岛的客栈，七个人，一个凶手，但所有人都\"死\"过一次。反转埋在第一页的菜单里。书名暂定《第七夜》，或者《雾来》。",
+    "tags": [
+      "小说",
+      "悬疑",
+      "构思"
+    ],
+    "color": "teal",
+    "category": "literature",
+    "pinned": false,
+    "starred": false,
+    "deleted": false,
+    "createdAt": 1785150401903,
+    "updatedAt": 1785150401903
+  },
+  {
+    "id": "seed-arch-5",
+    "title": "玻璃盒子与山的对话",
+    "content": "山脚下那个悬挑的玻璃盒子，晴天时山是它的画，雾天时它消失在山里。想解决的不是立面，而是\"透明之后，人该看见什么\"。玻璃只是沉默的取景框。",
+    "tags": [
+      "玻璃幕墙",
+      "极简",
+      "山居"
+    ],
+    "color": "violet",
+    "category": "design",
+    "pinned": false,
+    "starred": false,
+    "deleted": false,
+    "createdAt": 1784804801903,
+    "updatedAt": 1784804801903
+  }
+]

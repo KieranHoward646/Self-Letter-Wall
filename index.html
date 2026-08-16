@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="灵笺 Letterwall —— 把灵感写成信、贴上墙的个人灵感存档库" />
+  <title>灵笺 Letterwall · 灵感卡片墙</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== 顶部栏 ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-seal" aria-hidden="true">✉</span>
+      <div class="brand-text">
+        <h1 class="brand-title">灵笺</h1>
+        <span class="brand-sub">Letterwall · 灵感卡片墙</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="tool-btn" id="stats-btn" title="统计面板" aria-label="查看统计">
+        <span aria-hidden="true">◫</span><span class="tool-label">统计</span>
+      </button>
+      <button class="tool-btn" id="theme-btn" title="切换主题" aria-label="切换主题">
+        <span class="theme-icon" aria-hidden="true">🌙</span><span class="tool-label" id="theme-label">暗色</span>
+      </button>
+      <button class="btn btn-primary" id="new-btn" title="写一封新灵感 (N)" aria-label="新建灵感">
+        <span aria-hidden="true">✒</span><span>写信</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== 主体：侧边栏 + 内容 ===================== -->
+  <div class="app">
+
+    <aside class="sidebar" aria-label="筛选侧边栏">
+      <div class="sidebar-block">
+        <h3 class="sidebar-title">分类</h3>
+        <div class="cat-list" id="cat-list"></div>
+      </div>
+
+      <div class="sidebar-block">
+        <h3 class="sidebar-title">标签</h3>
+        <div class="tag-list" id="tag-chips"></div>
+        <p class="sidebar-empty" id="tag-empty" hidden>暂无标签</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- 搜索栏 -->
+      <div class="searchbar">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="搜索灵感、正文或标签…（按 / 聚焦）"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="搜索灵感"
+        />
+        <button class="search-clear" id="search-clear" aria-label="清空搜索" hidden>×</button>
+      </div>
+
+      <!-- 筛选栏（视图 + 工具） -->
+      <div class="filterbar">
+        <div class="filter-scopes" id="scope-buttons" role="tablist" aria-label="视图切换">
+          <button class="scope-btn is-active" data-scope="all" role="tab" aria-selected="true">全部</button>
+          <button class="scope-btn" data-scope="pinned" role="tab" aria-selected="false">置顶</button>
+          <button class="scope-btn" data-scope="starred" role="tab" aria-selected="false">收藏</button>
+          <button class="scope-btn" data-scope="trash" role="tab" aria-selected="false">回收站</button>
+        </div>
+
+        <div class="filter-tools">
+          <select id="sort-select" class="sort-select" aria-label="排序方式"></select>
+          <button class="tool-btn" id="random-btn" title="随机拆开一封旧信" aria-label="今日灵感">
+            <span aria-hidden="true">🎲</span><span class="tool-label">今日灵感</span>
+          </button>
+          <button class="tool-btn" id="export-btn" title="导出为 JSON" aria-label="导出数据">
+            <span aria-hidden="true">⤓</span><span class="tool-label">导出</span>
+          </button>
+          <button class="tool-btn" id="import-btn" title="从 JSON 导入" aria-label="导入数据">
+            <span aria-hidden="true">⤒</span><span class="tool-label">导入</span>
+          </button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden />
+        </div>
+      </div>
+
+      <!-- 卡片墙 -->
+      <div class="card-grid" id="card-grid" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- ===================== 底部状态栏 ===================== -->
+  <footer class="statusbar">
+    <span id="status-count"></span>
+    <span class="status-hint">按 <kbd>/</kbd> 搜索 · <kbd>N</kbd> 写信 · <kbd>Esc</kbd> 关闭</span>
+  </footer>
+
+  <!-- ===================== 编辑器弹窗 ===================== -->
+  <div class="modal" id="editor-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="modal-head">
+        <h2 id="editor-title">写一封灵感信笺</h2>
+        <button class="icon-btn" data-close aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span class="field-label">标题 <em>*</em></span>
+          <input type="text" id="editor-title-input" class="input" placeholder="一句话概括这份灵感" maxlength="60" autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">正文</span>
+          <textarea id="editor-content-input" class="input textarea" rows="6" placeholder="展开写写你的想法、灵感、素材链接……"></textarea>
+        </label>
+
+        <div class="field">
+          <span class="field-label">分类</span>
+          <div class="cat-picker" id="editor-cats" role="radiogroup" aria-label="分类"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">火漆印章 · 标签</span>
+          <div class="tag-editor">
+            <div class="tag-editor-chips" id="editor-tags"></div>
+            <input type="text" id="editor-tag-input" class="input tag-input" placeholder="输入后按回车添加" autocomplete="off" />
+            <div class="tag-suggest-label">或点选用过的标签：</div>
+            <div class="tag-suggest" id="editor-suggest-tags"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">信封颜色</span>
+          <div class="color-swatches" id="editor-colors" role="radiogroup" aria-label="信封颜色"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close>取消</button>
+        <button class="btn btn-primary" id="editor-save">保存上墙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 详情弹窗（拆信） ===================== -->
+  <div class="modal" id="detail-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="icon-btn detail-close" data-close aria-label="关闭">×</button>
+      <div class="detail-seal" aria-hidden="true">✉</div>
+      <div class="detail-meta" id="detail-meta"></div>
+      <h2 class="detail-title" id="detail-title"></h2>
+      <div class="detail-tags" id="detail-tags"></div>
+      <p class="detail-content" id="detail-content"></p>
+      <div class="detail-actions">
+        <button class="btn btn-ghost" id="detail-pin">📌 置顶</button>
+        <button class="btn btn-ghost" id="detail-star">☆ 收藏</button>
+        <button class="btn btn-ghost" id="detail-edit">✎ 编辑</button>
+        <button class="btn btn-danger" id="detail-delete">🗑 删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 确认弹窗 ===================== -->
+  <div class="modal" id="confirm-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel confirm-panel" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 class="confirm-title" id="confirm-title">确认删除？</h2>
+      <p class="confirm-text" id="confirm-text"></p>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" data-close>再想想</button>
+        <button class="btn btn-danger" id="confirm-ok">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 统计弹窗 ===================== -->
+  <div class="modal" id="stats-modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel stats-panel" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+      <div class="modal-head">
+        <h2 id="stats-title">灵感统计</h2>
+        <button class="icon-btn" data-close aria-label="关闭">×</button>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="stats-tags" id="stats-tags"></div>
+    </div>
+  </div>
+
+  <!-- ===================== Toast ===================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
